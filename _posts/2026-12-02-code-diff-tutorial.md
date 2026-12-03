@@ -1,8 +1,10 @@
 ---
+layout: post
 title: 用 code --diff 优雅地对比两份文件
 date: 2026-12-02 20:30:00 +0800
 categories: [misc]
 tags: [vscode, diff, tooling]
+toc: true
 ---
 
 在日常写作、代码审查、文档校对的过程中，"两个版本到底改了什么"是一个高频且朴素的需求。过去我们习惯用 `git diff`，但它默认要求文件纳入版本控制；用 `diff` 命令行，又常常需要忍受裸文本对齐带来的视觉噪声。而在安装了 VS Code 的机器上，有一个几乎零成本的图形化方案常常被忽略：**`code --diff`**。
