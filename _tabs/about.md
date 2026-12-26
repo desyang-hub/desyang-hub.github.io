@@ -9,8 +9,8 @@ description: 探索我的技术旅程、技能栈与联系方式
 
 <!-- 头部简介区域 -->
 <div class="profile-header" markdown="1">
-  <img src="../assets/img/favicons/web-app-manifest-512x512.png" 
-     alt="Avatar" 
+  <img src="/assets/img/favicons/web-app-manifest-512x512.png"
+     alt="Avatar"
      class="profile-img">
   <h1>👋 你好，我是 <span style="color: var(--primary-color);">desyang</span></h1>
   <p class="lead">🚀 <strong>全栈开发者 | 开源爱好者 | 终身学习者</strong></p>
@@ -41,12 +41,10 @@ description: 探索我的技术旅程、技能栈与联系方式
 无论是技术交流、项目合作还是单纯想交个朋友，都欢迎随时联系我！
 
 <div class="contact-buttons">
-  <!-- Email 按钮：链接已修复，图片文字已添加 -->
   <a href="mailto:desyang@qq.com" target="_blank" class="contact-btn-wrapper">
     <img src="https://img.shields.io/badge/Email-desyang@qq.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email">
   </a>
-  
-  <!-- GitHub 按钮：链接已修复，图片文字已添加 -->
+
   <a href="https://github.com/desyang-hub" target="_blank" class="contact-btn-wrapper">
     <img src="https://img.shields.io/badge/GitHub-@desyang--hub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
   </a>

@@ -16,10 +16,10 @@ timezone: Asia/Shanghai
 
 title: desyang # the main title
 
-tagline: People who are not self-disciplined are the most terrible and do not deserve sympathy # it will display as the subtitle
+tagline: Those without self-discipline deserve no sympathy # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  A minimal, responsive and feature-rich Jekyll theme for technical writing.
+  desyang 的个人博客，记录 C++、并发编程、数据库、网络编程等技术学习笔记与项目实践。
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -98,7 +98,7 @@ theme_mode: # [light | dark]
 cdn:
 
 # the avatar on sidebar, support local or CORS resources
-avatar: assets/img/favicons/avactor-5000x5000.png
+avatar: /assets/img/favicons/avatar-5000x5000.png
 
 # setting your favicon path
 favicon: /assets/img/favicons/favicon.ico
