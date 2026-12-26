@@ -1,8 +1,8 @@
 ---
 title: 解决校园网下 Git Push 失败：从 SSH 被拒到 HTTPS 证书信任的完整实践
 date: 2026-02-26 09:15:00 +0800
-categories: [stream++, Git]
-tags: [github, git, stream++]
+categories: [git, tooling]
+tags: [git, github, ssl, proxy]
 ---
 
 ## 背景：被校园网“劝退”的 GitHub 之旅
@@ -17,12 +17,12 @@ tags: [github, git, stream++]
 起初，我习惯性地使用 SSH 协议进行克隆操作：
 
 ```bash
-git clone git@github.com:desyang-hub/desyang.github.io.git
+git clone git@github.com:desyang-hub/desyang-hub.github.io.git
 ```
 
 结果终端直接报错：
 ```text
-Cloning into 'desyang.github.io'...
+Cloning into 'desyang-hub.github.io'...
 ssh: connect to host github.com port 22: Connection refused
 fatal: Could not read from remote repository.
 ```
@@ -32,7 +32,7 @@ fatal: Could not read from remote repository.
 为了解决端口封锁问题，我改用 HTTPS 协议，并开启了 **Watt Toolkit** 的 GitHub 加速功能：
 
 ```bash
-git clone https://github.com/desyang-hub/desyang.github.io.git
+git clone https://github.com/desyang-hub/desyang-hub.github.io.git
 ```
 
 然而，新的错误出现了：
@@ -40,7 +40,7 @@ git clone https://github.com/desyang-hub/desyang.github.io.git
 fatal: unable to access 'https://github.com/...': 
 SSL certificate problem: unable to get local issuer certificate
 ```
-**分析**：这是典型的人中间代理（MITM）证书信任问题。Watt Toolkit 为了实现加速，会在本地拦截 HTTPS 流量并重新签发证书。Git 默认出于安全考虑，不信任这个由软件生成的本地根证书，因此拒绝连接。
+**分析**：这是典型的中间人（Man-in-the-Middle, MITM）代理导致的证书信任问题。Watt Toolkit 为了实现加速，会在本地拦截 HTTPS 流量并重新签发证书。Git 默认出于安全考虑，不信任这个由软件生成的本地根证书，因此拒绝连接。
 
 ## 解决方案：HTTPS + 信任本地证书 (推荐)
 
@@ -57,7 +57,7 @@ SSL certificate problem: unable to get local issuer certificate
         或
         `C:\Program Files\Watt Toolkit\`
     *   寻找后缀为 `.crt` 或 `.cer` 的文件，文件名通常包含 `CA` 或 `Certificate` (例如 `WattToolkit_CA.crt`)。
-    ![snapshot](../assets/images/steam++.png)
+    ![snapshot](/assets/images/steam++.png)
 4.  **建议**：将该证书文件复制到一个好记的位置，例如桌面，并重命名为 `WattToolkit_CA.crt`。
 
 ### 第二步：配置 Git 信任该证书
@@ -88,18 +88,18 @@ git config --global --get http.sslCAInfo
 
 进入项目目录：
 ```bash
-cd desyang.github.io
+cd desyang-hub.github.io
 ```
 
 执行修改命令：
 ```bash
-git remote set-url origin https://github.com/desyang-hub/desyang.github.io.git
+git remote set-url origin https://github.com/desyang-hub/desyang-hub.github.io.git
 ```
 
 验证地址：
 ```bash
 git remote -v
-# 应显示：origin  https://github.com/desyang-hub/desyang.github.io.git (fetch)
+# 应显示：origin  https://github.com/desyang-hub/desyang-hub.github.io.git (fetch)
 ```
 
 ### 第五步：测试 Push 与身份验证
@@ -127,7 +127,7 @@ Compressing objects: 100% (3/3), done.
 Writing objects: 100% (3/3), 320 bytes | 320.00 KiB/s, done.
 Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
 remote: Resolving deltas: 100% (1/1), completed with 1 local object.
-To https://github.com/desyang-hub/desyang.github.io.git
+To https://github.com/desyang-hub/desyang-hub.github.io.git
    8a2b3c4..d5e6f7g  main -> main
 ```
 

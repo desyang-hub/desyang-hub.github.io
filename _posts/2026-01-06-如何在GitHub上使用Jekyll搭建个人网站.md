@@ -2,7 +2,7 @@
 title: 如何在 GitHub 上使用 Jekyll 搭建个人网站
 date: 2026-01-06 19:00:00 +0800
 categories: [misc]
-tags: [Jekyll]     # TAG names should always be lowercase
+tags: [jekyll]     # TAG names should always be lowercase
 ---
 
 在当今数字时代，拥有一个属于自己的个人网站不仅是展示技术能力的方式，也是记录思考、分享知识的绝佳平台。而 **Jekyll + GitHub Pages** 的组合，正是零成本、高效率搭建静态个人网站的黄金搭档。本文将手把手教你如何从零开始，在 GitHub 上部署一个基于 Jekyll 的个人网站。
@@ -17,7 +17,7 @@ tags: [Jekyll]     # TAG names should always be lowercase
 ## 第一步：创建 GitHub 仓库
 
 1. 登录你的 [GitHub 账号](https://github.com)。
-2. 创建一个名为 `{username}.github.io` 的新仓库（`{username}` 替换为你的 GitHub 用户名，例如 `dasyang.github.io`）。
+2. 创建一个名为 `{username}.github.io` 的新仓库（`{username}` 替换为你的 GitHub 用户名，例如 `octocat.github.io`）。
    > ⚠️ 仓库名必须严格匹配，否则 GitHub Pages 无法识别为主页。
 3. 初始化时可选择添加 `README.md`，但非必需。
 
@@ -116,5 +116,5 @@ categories: [随笔]
 
 ---
 
-> 🌐 本博客即由 Jekyll 生成，源码托管于 [GitHub](https://github.com/dasyang/dasyang.github.io)。  
+> 🌐 本博客即由 Jekyll 生成，源码托管于 [GitHub](https://github.com/desyang-hub/desyang-hub.github.io)。  
 > © 2026 by desyang. All rights reserved.
